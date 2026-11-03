@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [1.1.0] - unreleased
+## [1.1.0] - 2026-11-03
 
 ### Security
 
@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - The second chance mail built two strings with a stray `" Email.php"` where a separator was meant, producing subjects like `Abschluss Ihrer Bestellung bei Email.phpMein Shop (#12345)` and recipient names like `Max Email.phpMustermann`. Both are a single space now. The same method also reset the admin mode to a hard `true` after rendering instead of restoring the previous value, which left the shop in admin mode whenever the mail was triggered outside the backend — it is sent from `Application/Model/Cronjob/SecondChance` as well as from the order screen in the backend, and the cron job processes further orders in the same run. It restores the previous value now, as do the new refund and cancellation mails.
 - The refund and cancellation confirmation mails could fail with an error instead of being sent. `Core/RefundMailService::deliver()` created the mailer with `oxNew()` on the module's own extension class (`extend/Core/Email`) instead of the shop class `OxidEsales\Eshop\Core\Email`. A module extension is not meant to be instantiated directly: its `Email_parent` alias only exists once the shop's extension chain for the mailer was built, so the first mail of a request could end in a missing class, and even when the alias existed, the extensions of all other modules above it in the chain were skipped. `deliver()` catches the failure, so the refund or cancellation itself went through and only the mail was missing, with an error in the shop log. The mailer is now created with `oxNew(OxidEsales\Eshop\Core\Email::class)`, which builds the full chain including this module's methods. Files touched: `Core/RefundMailService.php`.
-- The same change was made in the OXID 7 module `osc/stripe-module` (2.1.0-rc.5).
+- The same change was made in the OXID 7 module `osc/stripe-module` (2.1.0).
 
 ## [1.0.9] - 2026-06-11
 
