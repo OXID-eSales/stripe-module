@@ -62,7 +62,7 @@ abstract class Base
      */
     protected function getCountryCode($sCountryId)
     {
-        $oCountry = oxNew('oxcountry');
+        $oCountry = oxNew(\OxidEsales\Eshop\Application\Model\Country::class);
         $oCountry->load($sCountryId);
         return $oCountry->oxcountry__oxisoalpha2->value;
     }
@@ -75,7 +75,7 @@ abstract class Base
      */
     protected function getRegionTitle($sRegionId)
     {
-        $oState = oxNew('oxState');
+        $oState = oxNew(\OxidEsales\Eshop\Application\Model\State::class);
         return $oState->getTitleById($sRegionId);
     }
 

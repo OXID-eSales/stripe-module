@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.1.1] - unreleased
+
+### Changed
+
+- `oxNew()` uses the class names `\OxidEsales\Eshop\Application\Model\Country`, `State` and `Shop` instead of the legacy names `oxcountry`, `oxState` and `oxShop` (`Application/Helper/Order.php`, `Application/Model/Request/Base.php`, `Core/Events.php`). The backwards-compatibility autoloader for legacy class names is deprecated since OXID eShop 7.6. Works with all OXID eShop 7 versions.
+
 ## [2.1.0] - 2026-11-03
 
 ### Security

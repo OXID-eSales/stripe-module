@@ -84,7 +84,7 @@ class Events
      */
     protected static function regenerateViews()
     {
-        $oShop = oxNew('oxShop');
+        $oShop = oxNew(\OxidEsales\Eshop\Application\Model\Shop::class);
         $oShop->generateViews();
     }
 
